@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Service with {{ professional.name }}</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">Book Service with {{ professional.name }}</h1>
+        <h2>Description</h2>
+        <p>{{ professional.description }}</p>
+        <p>Base Price: {{ service.base_price }} Rs/hour </p>
+        <h3>Select Date and Time</h3>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.date.label(class="form-label") }}
+                {{ form.date(class="form-control", min=datetime.today().strftime('%Y-%m-%d')) }}
+                {% for error in form.date.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                {{ form.time.label(class="form-label") }}
+                {{ form.time(class="form-control", min="08:00", max="20:00") }}
+                {% for error in form.time.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-success">Confirm Booking</button>
+        </form>
+    </div>
+</body>
+</html>

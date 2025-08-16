@@ -1,0 +1,59 @@
+<!-- templates/search.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Professionals</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1>Search for Professionals</h1>
+      <a href="{{ url_for('home', Customer_id=current_customer_id) }}" class="btn btn-secondary mb-3">Back to Home</a>
+      <form action="/search" method="get">
+        <div class="form-group">
+          <input
+            type="text"
+            name="query"
+            class="form-control"
+            placeholder="Search by name or service"
+            value="{{ query }}"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="row mt-4">
+        {% for professional in results %}
+        <div class="col-md-4">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">{{ professional.name }}</h5>
+              <p class="card-text">{{ professional.description }}</p>
+              <p class="card-text">
+                <strong>Service:</strong> {{ professional.service }}
+              </p>
+              <p class="card-text">
+                <strong>Experience:</strong> {{ professional.experience }} years
+              </p>
+              <a
+                href="{{ url_for('booking_page', professional_id=professional.id) }}"
+                class="btn btn-primary"
+                >Book Now</a
+              >
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+          <p>No results found.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f7fa;
+        color: #2c3e50;
+      }
+      nav {
+        background: linear-gradient(135deg, #444 0%, #222 100%);
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      nav a {
+        color: white;
+        margin: 0 20px;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+      .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+      .section {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+      h2 {
+        color: #4f46e5;
+        margin-bottom: 25px;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        color: black;
+      }
+      th {
+        background: #f8fafc;
+        color: #4f46e5;
+        font-weight: 600;
+        padding: 15px;
+        text-align: left;
+      }
+      td {
+        padding: 15px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      tr:hover {
+        background: #f8fafc;
+      }
+      .delete-area {
+        background: #fff1f2;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+      }
+      .delete-area h3 {
+        color: #ef4444;
+        margin-bottom: 15px;
+      }
+      form {
+        margin-top: 15px;
+      }
+      input,
+      button {
+        padding: 10px 15px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+        margin: 5px 0;
+      }
+      button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      button:hover {
+        background: #4338ca;
+        transform: translateY(-1px);
+      }
+      .btn-success {
+        background: #22c55e;
+      }
+      .btn-success:hover {
+        background: #16a34a;
+      }
+      .btn-info {
+        background: #0ea5e9;
+      }
+      .btn-info:hover {
+        background: #0284c7;
+      }
+      #myChart {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+      /* Animation for section transitions */
+      .section {
+        animation: fadeIn 0.3s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a href="#" onclick="showSection('users')">Users</a>
+      <a href="#" onclick="showSection('professionals')"> Professionals</a>
+      <a href="#" onclick="showSection('waiting-list')">Waiting List</a>
+      <a href="#" onclick="showSection('services')">Services</a>
+      <a href="{{ url_for('summary') }}" style="color: white; margin-left: 20px">Summary</a>
+      <!-- Added Logout Button -->
+      <a href="{{ url_for('logout') }}" style="color: white; margin-left: 20px">Log Out</a>
+      <!-- Added Logout Button -->
+    </nav>
+
+    <div class="container">
+      <div id="users" class="section" style="display: none">
+        <h2>Users</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Address</th>
+              <th>PinCode</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for customer in customers %}
+            <tr>
+              <td>{{customer.id}}</td>
+              <td>{{customer.fullname}}</td>
+              <td>{{customer.email}}</td>
+              <td>{{customer.address}}</td>
+              <td>{{customer.pincode}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="delete-area">
+          <h3>Delete User</h3>
+          <form method="POST" class="form-register" style="color: white">
+            {{ customer_delete.hidden_tag() }} {{
+            customer_delete.Customer_to_delete.label }} {{
+            customer_delete.Customer_to_delete() }}<br />
+            {{ customer_delete.submit() }}
+            <!-- Submit button for deleting a service -->
+          </form>
+        </div>
+      </div>
+
+      <div id="professionals" class="section" style="display: none">
+        <h2>Professionals</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Professional ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>service</th>
+              <th>experience</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pro in professionals %}
+            <tr>
+              <td>{{pro.id}}</td>
+              <td>{{pro.name}}</td>
+              <td>{{pro.description}}</td>
+              <td>{{pro.service}}</td>
+              <td>{{pro.experience}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="delete-area">
+          <h3>Delete professional</h3>
+          <form method="POST" class="form-register" style="color: white">
+            {{ professional_delete.hidden_tag() }} {{
+            professional_delete.Professional_to_delete.label }} {{
+            professional_delete.Professional_to_delete() }}<br />
+            {{ professional_delete.submit() }}
+            <!-- Submit button for deleting a service -->
+          </form>
+        </div>
+      </div>
+
+      <div id="waiting-list" class="section" style="display: none">
+        <h2>Waiting List</h2>
+        <table class="table table-hover table-dark">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">email</th>
+              <th scope="col">Time</th>
+              <th scope="col">Description</th>
+              <th scope="col">Category</th>
+              <th scope="col">Experience</th>
+              <th scope="col">Appoint</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for waiter in waiters %}
+            <tr>
+              <td>{{ waiter.id }}</td>
+              <td>{{ waiter.email1 }}</td>
+              <td>{{ waiter.date_created }}</td>
+              <td>{{ waiter.description }}$</td>
+              <td>{{ waiter.service}}</td>
+              <td>{{ waiter.experience }}</td>
+              <td>
+                <form
+                  action="{{ url_for('approve', waiting_id=waiter.id) }}"
+                  method="POST"
+                  style="display: inline"
+                >
+                  <button class="btn btn-outline btn-success">Approve</button>
+                </form>
+                <button class="btn btn-outline btn-info">Deny</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="services" class="section" style="display: none">
+        <h2>Services</h2>
+        <table id="servicesTable" class="table table-hover table-dark">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Services</th>
+              <th scope="col">Base_price</th>
+ </tr>
+          </thead>
+          <tbody>
+            {% for serve in service %}
+            <tr>
+              <td>{{ serve.id }}</td>
+              <td>{{ serve.service }}</td>
+              <td>{{ serve.base_price }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="container mt-5">
+          <h3>Add Service</h3>
+          <form method="POST" class="form-register" style="color: white">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+              {{ form.service_name.label(class="form-label")}} {{
+              form.service_name(class="form-control",placeholder="service")}} {{
+              form.base_price.label(class="form-label")}} {{
+              form.base_price(class="form-control",placeholder="base price")}}
+            </div>
+            <br />
+            <div class="form-group">
+              {{ form.submit(class="btn btn-lg btn-block btn-primary") }}
+            </div>
+          </form>
+          <h3>Delete a Service</h3>
+          <form method="POST" class="form-register" style="color: white">
+            {{ delete_form.hidden_tag() }} {{
+            delete_form.service_to_delete.label }} {{
+            delete_form.service_to_delete() }}<br />
+            {{ delete_form.submit() }}
+            <!-- Submit button for deleting a service -->
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showSection(section) {
+        var sections = document.getElementsByClassName("section");
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].style.display = "none";
+        }
+        document.getElementById(section).style.display = "block";
+      }
+
+      function deleteEntry(type) {
+        var id = document.getElementById("delete" + type).value;
+        // Implement deletion logic here
+        alert("Deleting " + type + " with ID: " + id);
+      }
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script
+      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+      integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Review</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            padding: 2rem;
+        }
+        .review-form {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="review-form">
+        <h2>Submit Your Review</h2>
+        <form method="POST" action="{{ url_for('close_order', order_id=order.id) }}">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                <label for="rating">Star Rating</label><br>
+                {% for value, label in form.rating.choices %}
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="rating{{ value }}" name="rating" value="{{ value }}" required>
+                        <label class="form-check-label" for="rating{{ value }}">{{ label }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                <label for="feedback">Feedback</label>
+                {{ form.feedback(class="form-control", rows=4) }}
+            </div>
+            <button type="submit" class="btn btn-primary">{{ form.submit.label }}</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

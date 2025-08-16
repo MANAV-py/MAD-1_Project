@@ -1,0 +1,458 @@
+<html>
+  <head>
+    <base href="/" />
+    <style>
+      :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #f5f5f5;
+        --text-color: #333;
+        --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --primary: #2196f3;
+        --dark: #1976d2;
+        --light: #bbdefb;
+        --grey: #f5f5f5;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f9f9f9;
+        color: var(--text-color);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #ffffff;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .navbar-left,
+      .navbar-right {
+        display: flex;
+        align-items: center;
+      }
+      .navbar-center {
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+      .navbar a {
+        color: #333;
+        text-decoration: none;
+        margin: 0 1rem;
+        transition: color 0.3s ease;
+      }
+      .navbar a:hover {
+        color: #007bff;
+      }
+      .profile-container {
+        display: flex;
+        justify-content: flex-end;
+        padding: 1rem 2rem;
+        background: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .view-profile-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .view-profile-btn:hover {
+        background: var(--dark);
+        transform: translateY(-1px);
+      }
+
+      .services-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      .services-table th,
+      .services-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .services-table th {
+        background: var(--secondary-color);
+      }
+
+      .btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .btn-accept {
+        background: #4caf50;
+        color: white;
+      }
+
+      .btn-reject {
+        background: #f44336;
+        color: white;
+      }
+
+      .profile-page {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 2rem;
+      }
+
+      .profile-header {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin-bottom: 3rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--light);
+      }
+
+      .profile-title {
+        font-size: 2rem;
+        color: var(--dark);
+      }
+
+      .close-profile {
+        background: var(--grey);
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .close-profile:hover {
+        background: #e0e0e0 }
+
+      .profile-form {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        padding: 2rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .full-width {
+        grid-column: span 2;
+      }
+
+      .form-actions {
+        grid-column: span 2;
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .save-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .save-btn:hover {
+        background: var(--dark);
+        transform: translateY(-1px);
+      }
+
+      .edit-form {
+        display: grid;
+        gap: 15px;
+        max-width: 500px;
+      }
+
+      .section-title {
+        margin: 20px;
+        font-size: 24px;
+      }
+
+      .rating {
+        color: gold;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .active {
+        display: block;
+      }
+
+      #serviceChart {
+        width: 100%;
+        height: 400px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-left">
+        <a class="nav-link" onclick="showPage('home')">Home</a>
+        <a href="{{ url_for('search_pro') }}">Search</a>
+        <a href="{{ url_for('summary_pro') }}">Summary</a>
+      </div>
+      <div class="navbar-center">Welcome, {{ session['username'] }}!</div>
+      <div class="navbar-right">
+        <a href="{{ url_for('logout') }}">Log Out</a>
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <button class="view-profile-btn" onclick="showProfile()">
+        View Profile
+      </button>
+    </div>
+
+    <div id="profilePage" class="profile-page">
+      <div class="profile-header">
+        <h1 class="profile-title">Professional Profile</h1>
+        <button class="close-profile" onclick="hideProfile()">Close</button>
+      </div>
+
+      <form class="profile-form" id="profileForm" onsubmit="saveProfile(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            value="{{ professional.name }}"
+            disabled
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            id="email"
+            value="{{ professional.email1 }}"
+            disabled
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Specialization</label>
+          <input
+            type="text"
+            id="specialization"
+            value="{{ professional.service }}"
+            disabled
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Experience (Years)</label>
+          <input
+            type="number"
+            id="experience"
+            value="{{ professional.experience }}"
+            disabled
+            min="0"
+          />
+        </div>
+
+        <div class="form-group full-width">
+          <label>About</label>
+          <input
+            type="text"
+            id="about"
+            value="{{ professional.description }}"
+            disabled
+          />
+        </div>
+      </form>
+    </div>
+
+    <div id="home-page" class ="page active">
+      <h2 class="section-title">Waiting Orders</h2>
+      {% if booked_orders %}
+      <table class="services-table">
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Address</th>
+            <th>Pin Code</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in booked_orders %}
+          <tr>
+            <td>{{ book.customer_name }}</td>
+            <td>{{ book.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ book.time.strftime('%H:%M') }}</td>
+            <td>{{ book.address }}</td>
+            <td>{{ book.pincode }}</td>
+            <td>
+              <form
+                action="{{ url_for('confirm_order_route', booked_order_id=book['order_id']) }}"
+                method="POST"
+                style="display: inline"
+              >
+                <button class="btn btn-accept">Approve</button>
+              </form>
+              <form
+                action="{{ url_for('cancel_order_route', booked_order_id=book['order_id']) }}"
+                method="POST"
+                style="display: inline"
+              >
+                <button class="btn btn-reject">Deny</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No bookings available.</p>
+      {% endif %}
+
+      <h2 class="section-title">Closed Services</h2>
+      <table class="services-table">
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Rating</th>
+            <th>Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if reviews %} 
+          {% for review, customer in reviews %}
+          <tr>
+            <td>{{ customer.fullname }}</td>
+            <td>{{ review.rating }}</td>
+            <td>{{ review.feedback }}</td>
+          </tr>
+          {% endfor %} 
+          {% else %}
+          <tr>
+            <td colspan="3" class="text-center">No reviews available.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      const pendingServices = [
+        {
+          id: 1,
+          customerName: "Alice Johnson",
+          phone: "555-0101",
+          location: "123 Main St",
+          pinCode: "12345",
+        },
+        {
+          id: 2,
+          customerName: "Bob Wilson",
+          phone: "555-0102",
+          location: "456 Oak Ave",
+          pinCode: "12346",
+        },
+      ];
+
+      function showProfile() {
+        document.getElementById("profilePage").style.display = "block";
+      }
+
+      function hideProfile() {
+        document.getElementById("profilePage").style.display = "none";
+      }
+
+      function saveProfile(event) {
+        event.preventDefault();
+        alert("Profile updated successfully!");
+        hideProfile();
+      }
+
+      function showPage(pageId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById(`${pageId}-page`).classList.add("active");
+      }
+
+      document.getElementById("profileForm").onsubmit = function (e) {
+        e.preventDefault();
+        alert("Profile updated successfully!");
+        showPage("home");
+      };
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

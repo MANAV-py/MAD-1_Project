@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A to Z Household Services - Customer Sign Up</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f8ff;
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    .logo {
+        font-size: 2rem;
+        color: #4b0082;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+    .logo-subtitle {
+        font-size: 1rem;
+        color: #6a5acd;
+    }
+    .signup-container {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 100%;
+    }
+    h2 {
+        color: #4b0082;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+    input {
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        background-color: #4b0082;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    button:hover {
+        background-color: #6a0dad;
+    }
+    .options {
+        margin-top: 1rem;
+        text-align: center;
+    }
+    .options a {
+        color: #4b0082;
+        text-decoration: none;
+    }
+    .options a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+    {% with messages= get_flashed_messages(with_categories=True)%} {% if
+    messages %} {% for category, message in messages %}
+    <div
+      class="alert alert-{{category}} alert-dismissible fade show"
+      role="alert"
+    >
+      <button
+        type="button"
+        class="m1-2 mb-1 close"
+        data-dismiss="alert"
+        aria-label="Close"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+      {{ message }}
+    </div>
+    {% endfor%} {% endif %} {% endwith %} {% block content %} {% endblock %}
+    <div class="header">
+        <div class="logo">A to Z</div>
+        <div class="logo-subtitle">Household Services</div>
+    </div>
+    
+    <div class="signup-container">
+        <h2>Customer Sign Up</h2>
+        <form method="post" class="form-register" style="color:white">
+            {{form.hidden_tag()}}
+            {{form.email.label()}}
+            {{form.email(class='form-control',placeholder="email_address")}}
+            {{form.fullname.label()}}
+            {{form.fullname(class='form-control',placeholder="fullname")}}
+            {{form.password1.label()}}
+            {{form.password1(class='form-control',placeholder="password")}}
+            {{form.password2.label()}}
+            {{form.password2(class='form-control',placeholder="confirm password")}}
+            {{form.Address.label()}}
+            {{form.Address(class='form-control',placeholder="Address")}}
+            {{form.pincode.label()}}
+            {{form.pincode(class='form-control',placeholder="pincode")}}
+            {{form.submit(class="btn btn-lg btn-block btn-primary")}}
+
+        </form>
+        <div class="options">
+            <p>Already have an account? <a href="/login">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                email: this.email.value,
+                password: this.password.value,
+                fullname: this.fullname.value,
+                address: this.address.value,
+                pincode: this.pincode.value
+            };
+            
+            // Here you would normally send the data to a server for registration
+            console.log('Sign up attempt:', formData);
+            
+            // For demonstration purposes, we'll just show an alert
+            alert(`Sign up attempt received for ${formData.fullname}. In a real application, this would be securely processed on the server.`);
+        });
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A to Z Household Services - Service Professional Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .logo {
+            font-size: 2rem;
+            color: #4b0082;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #6a5acd;
+        }
+        .signup-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #4b0082;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input, select {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #6a0dad;
+        }
+        .options {
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .options a {
+            color: #4b0082;
+            text-decoration: none;
+        }
+        .options a:hover {
+            text-decoration: underline;
+        }
+        .file-input {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">A to Z</div>
+        <div class="logo-subtitle">Household Services</div>
+    </div>
+    
+    <div class="signup-container">
+        <h2>Service Professional Sign Up</h2>
+        <form method="post" class="form-register" style="color:white">
+            {{form.hidden_tag()}}
+            {{form.email.label()}}
+            {{form.email(class='form-control',placeholder="email_address")}}
+            {{form.name.label()}}
+            {{form.name(class='form-control',placeholder="fullname")}}
+            {{form.password1.label()}}
+            {{form.password1(class='form-control',placeholder="password")}}
+            {{form.password2.label()}}
+            {{form.password2(class='form-control',placeholder="confirm password")}}
+            {{form.description.label()}}
+            {{form.description(class='form-control',placeholder="description")}}
+            {{form.service.label()}}
+            {{form.service(class='form-control',placeholder="service")}}
+            {{form.experience.label()}}
+            {{form.experience(class='form-control',placeholder="experience")}}
+            {{form.submit(class="btn btn-lg btn-block btn-primary")}}
+        </form>
+        <div class="options">
+            <p>Already have an account? <a href="login">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            // Here you would normally send the data to a server for registration
+            console.log('Sign up attempt:', Object.fromEntries(formData));
+            
+            // Checking file input and confirming file presence
+            const file = formData.get('documents');
+            if (!file || file.type !== 'application/pdf') {
+                alert('Please attach a valid PDF document.');
+                return;
+            }
+
+            // For demonstration purposes, we'll just show an alert
+            alert(`Sign up attempt received for ${formData.get('fullname')}. In a real application, this would be securely processed on the server.`);
+        });
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

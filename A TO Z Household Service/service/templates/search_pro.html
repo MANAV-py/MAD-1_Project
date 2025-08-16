@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Booked Orders</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        padding: 20px;
+        background-color: #f8f9fa; /* Light background for better contrast */
+      }
+      .search-form {
+        margin-bottom: 20px;
+      }
+      .search-input {
+        width: 100%; /* Full width for the search input */
+        min-width: 500px; /* Minimum width for the search input */
+        height: 50px; /* Increase height for a larger input area */
+      }
+      .btn-custom {
+        background-color: #007bff; /* Bootstrap primary color */
+        color: white; /* White text for better visibility */
+        transition: background-color 0.3s, transform 0.2s; /* Smooth transition for hover effect */
+        height: 50px; /* Match the height of the input */
+        margin-left: 20px; /* Space between input and button */
+        margin-top: 20px; /* Increased space above the button */
+      }
+      .btn-custom:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+        transform: scale(1.05); /* Slightly enlarge button on hover */
+      }
+      .services-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px; /* Space above the table */
+      }
+      .services-table th,
+      .services-table td {
+        border: 1px solid #ddd;
+        padding: 12px; /* Increased padding for better spacing */
+      }
+      .services-table th {
+        background-color: #007bff; /* Bootstrap primary color */
+        color: white; /* White text for better visibility */
+      }
+      .no-results {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #6c757d; /* Bootstrap secondary color */
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <h1 class="mb-4">Search Booked Orders</h1>
+
+        <!-- Back Button -->
+        <a href="{{ url_for('professional1') }}" class="btn btn-secondary mb-3">Back to Home  </a>
+
+        <!-- Search form -->
+        <form action="" method="get" class="form-inline search-form">
+            <input
+                type="text"
+                id="query"
+                name="query"
+                class="form-control search-input"
+                value="{{ query }}"
+                placeholder="Enter customer name or date"
+            />
+            <button type="submit" class="btn btn-custom">Search</button>
+        </form>
+
+        <!-- Search results -->
+        {% if orders %}
+        <h2>Results:</h2>
+        <table class="services-table table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Address</th>
+                    <th>Pin Code</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in orders %}
+                <tr>
+                    <td>{{ book.customer_name }}</td>
+                    <td>{{ book.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ book.time.strftime('%H:%M') }}</td>
+                    <td>{{ book.address }}</td>
+                    <td>{{ book.pincode }}</td>
+                    <td>
+                        <form
+                            action="{{ url_for('confirm_order_route', booked_order_id=book.order_id) }}"
+                            method="POST"
+                            style="display: inline"
+                        >
+                            <button class="btn btn-outline-success btn-custom">Approve</button>
+                        </form>
+                        <form
+                            action="{{ url_for('cancel_order_route', booked_order_id=book.order_id) }}"
+                            method="POST"
+                            style="display: inline"
+                        >
+                            <button class="btn btn-outline-danger btn-custom">Deny</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+ {% else %}
+        <p class="no-results">No results found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

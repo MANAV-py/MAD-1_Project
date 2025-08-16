@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            padding: 20px;
+        }
+        #chartContainer {
+            width: 80%;
+            margin: auto;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Summary of Customers and Professionals</h2>
+
+<div id="chartContainer">
+    <h3>Number of Customers vs Professionals</h3>
+    <img src="data:image/png;base64,{{ customer_professional_chart }}" alt="Customers vs Professionals Chart">
+    
+    <h3>Number of Professionals per Service</h3>
+    <img src="data:image/png;base64,{{ services_chart }}" alt="Services Chart">
+</div>
+
+</body>
+</html>
